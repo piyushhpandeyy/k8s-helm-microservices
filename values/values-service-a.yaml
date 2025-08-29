@@ -1,0 +1,10 @@
+# Service A overrides
+replicaCount: 2
+
+config:
+  message: "Hello from service A v1"
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 4

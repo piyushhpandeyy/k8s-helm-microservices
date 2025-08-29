@@ -1,0 +1,14 @@
+Thank you for installing {{ .Chart.Name }}!
+
+Release: {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+
+To check resources:
+  kubectl get deploy,rs,pods,svc -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+Port-forward to test:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "microservice.fullname" . }} 8080:{{ .Values.service.port }}
+  curl http://localhost:8080
+
+Edit values (e.g., .Values.config.message) and run `helm upgrade` to trigger rolling update.
+Use `helm history` and `helm rollback` to revert.

@@ -1,0 +1,15 @@
+apiVersion: v2
+name: microservice
+description: >
+  Reusable Helm chart to deploy simple microservices (nginx serving ConfigMap content) with
+  configurable HPA, PDB, ServiceAccount, resources, probes, and automatic rolling restart on ConfigMap changes.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.24.0-0"
+keywords:
+  - kubernetes
+  - helm
+  - microservice
+  - nginx
+home: https://example.com
